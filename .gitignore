@@ -1,0 +1,74 @@
+
+# ===============================
+# Sensitive Configuration Files
+# ===============================
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+application-local.yml
+application-secret.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# ===============================
+# Build & Target Files
+# ===============================
+/target/
+/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ===============================
+# Logs
+# ===============================
+*.log
+/logs/
+
+# ===============================
+# Eclipse / STS
+# ===============================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# ===============================
+# IntelliJ IDEA
+# ===============================
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# ===============================
+# NetBeans
+# ===============================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ===============================
+# VS Code
+# ===============================
+.vscode/
+
+# ===============================
+# Operating System Files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Test Reports
+# ===============================
+/surefire-reports/
+/failsafe-reports/
