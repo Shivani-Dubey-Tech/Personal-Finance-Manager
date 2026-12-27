@@ -44,7 +44,7 @@ public class AuthController {
 	@GetMapping("/login")
 	public String loginPage(Model model, @RequestParam(required = false) String error) {
 		model.addAttribute("error", error);
-		return "login";
+		return "login-test";
 	}
 
 	@PostMapping("/register")
@@ -66,7 +66,7 @@ public class AuthController {
 			model.addAttribute("success", "Registered Successfully");
 			emailService.sendWelcomeMail(register.getEmail(), "Welcome to PFM Service", register.getName());
 
-			return "login-test";
+			return "login";
 		}
 	}
 
