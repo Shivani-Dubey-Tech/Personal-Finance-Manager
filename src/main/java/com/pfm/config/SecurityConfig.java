@@ -53,6 +53,7 @@ public class SecurityConfig {
                     "/login/oauth2/**"
                 ).permitAll()
                 .requestMatchers("/WEB-INF/**").permitAll()
+                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                 .anyRequest().authenticated()
             )
 
