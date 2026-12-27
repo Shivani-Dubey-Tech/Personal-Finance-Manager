@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 @Service
@@ -104,9 +105,10 @@ public class AiService {
         }
     }
 
-    // Streaming-compatible endpoint
-    public Flux<String> askStream(String prompt) {
-        return Flux.fromCallable(() -> ask(prompt))
-                .subscribeOn(Schedulers.boundedElastic());
-    }
+// Streaming-compatible endpoint
+public Flux<String> askStream(String prompt) {
+    return Mono.fromCallable(() -> ask(prompt))
+            .subscribeOn(Schedulers.boundedElastic())
+            .flux();
+}
 }
