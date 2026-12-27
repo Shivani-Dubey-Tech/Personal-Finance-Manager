@@ -15,4 +15,4 @@ COPY --from=build /app/target/pfm.war app.war
 
 EXPOSE 8080
 
-CMD ["java", "-jar", "app.war"]
+CMD ["java", "-Xms64m", "-Xmx256m", "-XX:+UseSerialGC", "-XX:+ExitOnOutOfMemoryError", "-jar", "app.war"]
