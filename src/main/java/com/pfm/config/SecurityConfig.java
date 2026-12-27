@@ -1,5 +1,6 @@
-
 package com.pfm.config;
+
+import jakarta.servlet.DispatcherType;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -41,6 +42,12 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(req -> req
+
+                .dispatcherTypeMatchers(
+                    DispatcherType.FORWARD,
+                    DispatcherType.ERROR
+                ).permitAll()
+
                 .requestMatchers(
                     "/register",
                     "/login",
@@ -52,8 +59,9 @@ public class SecurityConfig {
                     "/oauth2/**",
                     "/login/oauth2/**"
                 ).permitAll()
+
                 .requestMatchers("/WEB-INF/**").permitAll()
-                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
+
                 .anyRequest().authenticated()
             )
 
