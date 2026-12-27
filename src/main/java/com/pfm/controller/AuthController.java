@@ -66,7 +66,7 @@ public class AuthController {
 			model.addAttribute("success", "Registered Successfully");
 			emailService.sendWelcomeMail(register.getEmail(), "Welcome to PFM Service", register.getName());
 
-			return "login";
+			return "login-test";
 		}
 	}
 
