@@ -47,28 +47,42 @@ public class AuthController {
 		return "login";
 	}
 
-	@PostMapping("/register")
-	public String registerUser(RegisterDTO register, Model model) throws MessagingException {
+	
+@PostMapping("/register")
+public String registerUser(RegisterDTO register, Model model) {
 
-		Optional<User> opt = userRepo.findByEmail(register.getEmail());
+    Optional<User> opt = userRepo.findByEmail(register.getEmail());
 
-		if (opt.isPresent()) {
-			model.addAttribute("error", "Already Registered");
-			return "login";
-		} else {
-			User user = new User();
-			user.setEmail(register.getEmail());
-			user.setName(register.getName());
-			user.setPassword(passwordEncoder.encode(register.getPassword()));
+    if (opt.isPresent()) {
+        model.addAttribute("error", "Already Registered");
+        return "login";
+    }
 
-			userRepo.save(user);
+    User user = new User();
+    user.setEmail(register.getEmail());
+    user.setName(register.getName());
+    user.setPassword(passwordEncoder.encode(register.getPassword()));
 
-			model.addAttribute("success", "Registered Successfully");
-			emailService.sendWelcomeMail(register.getEmail(), "Welcome to PFM Service", register.getName());
+    userRepo.save(user);
 
-			return "login";
-		}
-	}
+    try {
+        emailService.sendWelcomeMail(
+            register.getEmail(),
+            "Welcome to PFM Service",
+            register.getName()
+        );
+
+        model.addAttribute("success",
+            "Registered Successfully! Welcome email sent.");
+
+    } catch (Exception e) {
+        model.addAttribute("success",
+            "Registered Successfully! Email notification is temporarily unavailable.");
+    }
+
+    return "login";
+}
+
 
 	@GetMapping("/forgot-password")
 	public String forgotPasswordPage() {
