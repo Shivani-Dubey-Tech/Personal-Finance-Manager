@@ -13,6 +13,7 @@
 	<groupId>com.pfm</groupId>
 	<artifactId>PFM</artifactId>
 	<version>1.0.0</version>
+	<packaging>war</packaging>
 	<name>PFM</name>
 	<description>Spring MVC project</description>
 	<url />
