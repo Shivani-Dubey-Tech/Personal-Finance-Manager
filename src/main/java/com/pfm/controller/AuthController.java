@@ -44,7 +44,7 @@ public class AuthController {
 	@GetMapping("/login")
 	public String loginPage(Model model, @RequestParam(required = false) String error) {
 		model.addAttribute("error", error);
-		return "login-test";
+		return "login";
 	}
 
 	@PostMapping("/register")
